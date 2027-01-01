@@ -6,7 +6,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.nio.file.*;
-import java.net.URI;
+
 import java.util.*;
 import static asama.Catalog.*;
 
@@ -96,8 +96,11 @@ public final class Manager {
         });
         upload.addActionListener(e->{
             try{
-                String value=normalize(repo.getText());
-                Desktop.getDesktop().browse(URI.create("https://github.com/"+(value.isEmpty()?"new":value+"/releases/new")));
+                if(!DEFAULT_REPO.equalsIgnoreCase(normalize(repo.getText()))){
+                    JOptionPane.showMessageDialog(win,t("上传仅支持 ","Uploads are limited to ","公開先は次の倉庫のみです。","此ノ藏ニ限ル。")+DEFAULT_REPO);
+                    return;
+                }
+                new UploadDialog(this).setVisible(true);
             }catch(Exception ex){error(ex);}
         });
         folder.addActionListener(e->{try{Desktop.getDesktop().open(Files.createDirectories(c.home.resolve("inbox")).toFile());}catch(Exception ex){error(ex);}});
@@ -125,7 +128,7 @@ public final class Manager {
             }.execute();
         }catch(Exception e){error(e);}
     }
-    void busy(boolean b){loading=b;for(Component comp:new Component[]{table,reload,save,languages,repo})comp.setEnabled(!b);}
+    void busy(boolean b){loading=b;for(Component comp:new Component[]{table,reload,save,languages,repo,upload})comp.setEnabled(!b);}
     JPanel row(Component... components){
         JPanel p=new JPanel(new FlowLayout(FlowLayout.LEFT,6,0));
         for(Component comp:components)p.add(comp);
@@ -144,7 +147,7 @@ public final class Manager {
         title.setText(t("浅间急行  /  车包订阅","Asama Express  /  Pack subscriptions","浅間急行  /  車両パックの自動更新","淺間急行　／　車輛更新ノ器"));
         head.add(title);head.add(languages,BorderLayout.EAST);top.add(head);
         reload.setText(t("刷新列表","Refresh","再読み込み","目錄ヲ改ム"));
-        upload.setText(t("发布到 GitHub ↗","Publish ↗","GitHub で公開 ↗","吉圖驛ニ刊ス"));
+        upload.setText(t("上传车包","Upload pack","車両パックを公開","吉圖驛ニ刊ス"));
         folder.setText(t("离线目录","Offline folder","オフライン用フォルダー","手許ノ藏"));
         JPanel line=new JPanel(new BorderLayout(12,0));line.add(new JLabel(t("GitHub 仓库","GitHub repo","GitHub リポジトリ","吉圖驛ノ藏")),BorderLayout.WEST);
         repo.setToolTipText(lang==3?"GitHub · owner/repo":"owner/repo");line.add(repo);line.add(row(reload,upload),BorderLayout.EAST);top.add(line);

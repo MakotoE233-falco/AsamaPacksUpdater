@@ -75,11 +75,12 @@ def main():
             for name in ('fabric.mod.json', 'LICENSE'):
                 app.write(ROOT / name, name)
         cp = os.pathsep.join(map(str, (binary, gson, work)))
-        run(*javac, '-cp', cp, '-d', work, 'tests/Check.java', 'tests/ReleaseCheck.java')
+        run(*javac, '-cp', cp, '-d', work, 'tests/Check.java', 'tests/ReleaseCheck.java', 'tests/UploadCheck.java')
         run(tool('java'), '-cp', cp, 'asama.Check', work / 'offline',
             'network' if args.network else 'local')
         run(tool('java'), '-cp', cp, 'asama.ReleaseCheck', work / 'simulation',
             *(['--network'] if args.network else []))
+        run(tool('java'), '-cp', cp, 'asama.UploadCheck', work / 'upload')
         if args.ui:
             run(*javac, '-cp', cp, '-d', work, 'tests/KanbunCheck.java')
             run(tool('java'), '-cp', cp, 'asama.KanbunCheck', work / 'ui')

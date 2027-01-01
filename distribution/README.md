@@ -1,6 +1,8 @@
-# 浅间急行 · Asama Packs 1.1.0
+# 浅间急行 · Asama Packs 1.2.0
 
 ## 简体中文
+
+**升级到 1.2.0**　退出游戏和旧版管理器，移走 mods 里的旧版 AsamaPacks JAR，再把解压出的新版 JAR 和 AsamaPacks.cmd 一起放进 mods，替换旧 CMD。保留游戏目录的 asama-packs 文件夹，订阅和语言设置会继续生效。请勿把整个安装 ZIP 放进 mods。
 
 1.1.0 新增隐藏语言。在标题里藏着一个小机关。解锁记录保存在当前游戏实例的 asama-packs/settings.properties，更新 JAR 时请保留该文件。
 
@@ -12,13 +14,17 @@
 
 每次启动只处理勾选的车包。旧版从 resourcepacks 移至 asama-packs/backup/时间戳，原 options.txt 一并备份。确认新版可用后可自行清理备份节省空间。恢复时先关游戏、取消相关订阅、移出新版，把备份 ZIP 放回 resourcepacks，再在游戏里启用旧版。只有确认可以覆盖后来改过的其他设置时才还原整个 options.txt。更新记录见 asama-packs/update.log，设置见 settings.properties。远端列表缓存 5 分钟，点刷新可立即重新请求。网络失败不会移除仅有的可用包。新文件须含 pack.mcmeta 和 assets/，单包上限 512 MiB。不要订阅来历不明的车包，JRT 资源包可含脚本。
 
-### 协作发布
+### 在更新器里上传车包
 
-1. 打开 https://github.com/MakotoE233-falco/Asama-Packs 。只上传允许公开分发的资源。不要直接提交整个工作目录。
-2. 在 Settings → Collaborators → Add people 邀请可信的发布者。下载者不需要写权限。所有有写权限的发布者都可能影响订阅者安装的内容。
-3. 打开仓库的 Releases → Draft a new release。选择或创建唯一的标签，如 tobu30000-v1.9.9。标题自定，正文可选，写入此次更新的内容。将 ZIP 拖进附件区，等上传完毕，保持 Pre-release 未勾选，再点 Publish release。不要发布 .private 对应的 ZIP。每次改包必须提高文件名里的版本号。
-4. 推荐附件名 MTR_Tobu_30000_series_v1.9.9.zip 或 JRT_Example_v1.0.zip（示例）。不要在 GitHub 附件名中使用空格或方括号。已有本地 [MTR]Tobu_30000_series_v1.9.8.zip 能与上述 MTR_ 形式匹配。车型名保持不变，版本为 2 到 4 段数字。可在一次发布中放多个车型，共用正文。仅读取最近 500 条公开发行中的正式版附件，需有 GitHub 提供的 SHA-256。不会读取源码 ZIP、草稿或预发布版。
-5. 把 MakotoE233-falco/Asama-Packs 发给朋友。程序不会自动上传、保存账号或需要 GitHub 密码。
+普通订阅者无需登录。发布者请先用自己的 GitHub 账号接受仓库协作邀请。首次授权可能需要浏览器。启动游戏不会触发上传。
+
+1. 双击 `AsamaPacks.cmd`，确认仓库为 `MakotoE233-falco/Asama-Packs`，点 **上传车包 → 选择 ZIP**。一次发布一个允许公开分发的成品。无需另传日志文件。
+2. 使用 `[MTR]Train_Name_v1.2.3.zip` 或 `JRT_Train_Name_v1.0.zip` 这样的文件名。车型名以英文字母或数字开头，可包含下划线和短横线。沿用原平台、车型名，递增版本号（2 到 4 段数字）。方括号前缀发布时自动转成 `MTR_` 或 `JRT_`，本地原件不变。ZIP 上限 512 MiB，根目录要有 `pack.mcmeta` 和 `assets/`。
+3. 调整自动生成的标题，填写可选的 Markdown 更新日志。写清玩家能看到的变化、操作方法或兼容性限制。不要包含私人路径、令牌、测试文件或未获许可的素材。
+4. 优先选 **本机 Git 凭证**，使用本机 Git 已保存的 github.com 登录。没有已保存的登录可选 **临时 GitHub 令牌**，使用本人有发布权限的令牌。程序不保存手输令牌，切勿使用账号密码、借用或分享令牌。个人仓库协作者使用经典令牌时，`public_repo` 涵盖多个公开仓库，请设置短有效期并在用完后撤销。参阅 [GitHub 令牌说明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)。
+5. 点 **检查并预览**，核对账号、版本、附件名和日志。返回修改不会上传。点 **确认公开发布** 后，程序才会建草稿、上传 ZIP、核对 SHA-256 并公开。成功后可复制发布链接，关闭窗口会刷新列表。
+
+若网络中断，先刷新列表查看是否已经发布。重试时选同一个 ZIP 并保持标题、日志不变。程序可复用本人内容匹配的空草稿或附件校验通过的草稿。遇到草稿冲突或附件校验失败，请让仓库维护者核对，不要直接改版本号重发。
 
 ## English
 
@@ -26,7 +32,7 @@ Version 1.1.0 adds a hidden language. The title holds a clue. Keep asama-packs/s
 
 Minecraft Java 1.20.1, Fabric, Java 17+. Run the game once. Put the JAR and optional Windows CMD in the instance's mods folder. Open the JAR there with Java or double-click the CMD. The manager looks for Gson 2.10 in the launcher's libraries folder above the instance. Select English at the top right. Use the default MakotoE233-falco/Asama-Packs or enter a public owner/repo, refresh, check trusted packs and save. Changing repositories resets the selection. Select a row to read the original release notes. Unchecking keeps installed files. On the next launch the mod enables selected packs and moves superseded versions and a copy of options.txt into asama-packs/backup. Offline ZIPs go in asama-packs/inbox with optional matching .release.txt files. Packs can contain scripts. Trust every contributor before subscribing.
 
-Publishers can invite collaborators via Settings → Collaborators. Use a new tag for each GitHub Release, attach MTR_Example_v1.2.3.zip or JRT_Example_v1.2.zip and optionally write notes in the body. Publish as a stable release. Keep the prefix and name consistent, increment the numeric version every time, and never publish private material. Only public releases with a GitHub SHA-256 digest are supported. Maximum ZIP size is 512 MiB.
+For 1.2.0, close Minecraft, remove the previous updater JAR and replace the CMD. Keep the asama-packs folder. After accepting the invitation to MakotoE233-falco/Asama-Packs, click **Upload pack** and select one ZIP, such as MTR_Example_v1.2.3.zip or JRT_Example_v1.2.zip (up to 512 MiB). Keep the name and increase the version. Edit the title and optional Markdown notes. Use your saved Git login or your own temporary token. Never share tokens. Review the account, version and permissions to distribute the contents before choosing **Publish publicly**. The updater verifies SHA-256 before publishing.
 
 ## 日本語
 
@@ -34,4 +40,4 @@ Publishers can invite collaborators via Settings → Collaborators. Use a new ta
 
 Minecraft Java 1.20.1、Fabric、Java 17 以上に対応します。初回起動後、対象インスタンスの mods に JAR と Windows 用の CMD を入れてください。そこで JAR を Java で開くか CMD をダブルクリックします。設定画面は上位の libraries から Gson 2.10 を読み込みます。右上で日本語を選び、既定の MakotoE233-falco/Asama-Packs を確認し、再読み込みし、信頼できるパックにチェックを入れて保存します。配信元の変更で選択はリセットされます。行を選ぶと更新履歴を原文で確認できます。次回起動時に選択したパックを有効にし、旧版と options.txt のコピーを asama-packs/backup に保存します。解除しても導入済みのパックは残ります。オフラインの場合は asama-packs/inbox に ZIP と任意の同名 .release.txt を入れてください。スクリプトを含む場合があるので、配信者を確認してください。
 
-配信者は Settings → Collaborators で共同編集者を招待できます。GitHub Releases で毎回新しいタグを作成し、MTR_Example_v1.2.3.zip または JRT_Example_v1.2.zip を添付してください。本文に更新履歴を書き、正式版として公開します。名前を変えず、バージョン番号を上げてください。非公開の素材はアップロードしないでください。GitHub の SHA-256 が付いた公開ファイルのみ対応し、上限は 512 MiB です。
+1.2.0 への更新時はゲームを終了し、旧版の JAR を外して CMD も差し替えてください。asama-packs フォルダーは残します。配信者は MakotoE233-falco/Asama-Packs への招待を承認し、**車両パックを公開** から ZIP を一つ選びます。ファイル名は MTR_Example_v1.2.3.zip または JRT_Example_v1.2.zip の形式で、上限は 512 MiB です。車種名を変えずに版番号を上げてください。タイトルと任意の更新履歴を入力し、保存済みの Git 認証か自分の一時トークンを使います。トークンは共有しないでください。アカウント、版番号、再配布の許可を確認してから **公開する** を選びます。公開前に SHA-256 を照合します。

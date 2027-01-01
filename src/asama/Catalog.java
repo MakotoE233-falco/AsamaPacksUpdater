@@ -141,7 +141,7 @@ final class Catalog {
         for(int i=0;i<5;i++){
             String host=uri.getHost();
             if(!"https".equals(uri.getScheme())||host==null||!(host.equals("github.com")||host.equals("api.github.com")||host.endsWith(".githubusercontent.com")))throw new IOException("HTTPS");
-            HttpRequest request=HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(Math.min(timeout,12))).header("User-Agent","AsamaPacks/1.1.0").build();
+            HttpRequest request=HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(Math.min(timeout,12))).header("User-Agent","AsamaPacks/1.2.0").build();
             var response=Network.client.send(request,HttpResponse.BodyHandlers.ofInputStream());
             try(InputStream in=response.body()){
                 if(response.statusCode()/100==3){
